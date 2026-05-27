@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.UseCaseTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-05-22T12:05:39" hostname="SOPHI" time="0.275">
+  <properties/>
+  <testcase name="сумма процентов должна равняться 100" classname="com.example.UseCaseTest" time="0.164"/>
+  <testcase name="валидация email - не должен быть пустым" classname="com.example.UseCaseTest" time="0.001"/>
+  <testcase name="расчёт процентов - все голоса за один вариант" classname="com.example.UseCaseTest" time="0.002"/>
+  <testcase name="валидация голосования - ошибка при одном варианте" classname="com.example.UseCaseTest" time="0.004"/>
+  <testcase name="валидация пароля - ошибка при длине менее 6 символов" classname="com.example.UseCaseTest" time="0.003"/>
+  <testcase name="валидация голосования - корректное название не пустое" classname="com.example.UseCaseTest" time="0.011"/>
+  <testcase name="расчёт процентов - при нулевых голосах" classname="com.example.UseCaseTest" time="0.004"/>
+  <testcase name="создание PollResultResponse - общее количество голосов" classname="com.example.UseCaseTest" time="0.034"/>
+  <testcase name="валидация голосования - успех при минимум 2 вариантах" classname="com.example.UseCaseTest" time="0.003"/>
+  <testcase name="валидация пароля - успех при длине 6 и более символов" classname="com.example.UseCaseTest" time="0.004"/>
+  <testcase name="валидация email - корректный email не пустой" classname="com.example.UseCaseTest" time="0.007"/>
+  <testcase name="валидация голосования - название не должно быть пустым" classname="com.example.UseCaseTest" time="0.004"/>
+  <testcase name="расчёт процентов - корректный расчёт" classname="com.example.UseCaseTest" time="0.005"/>
+  <testcase name="создание PollResponse - все поля заполнены" classname="com.example.UseCaseTest" time="0.015"/>
+  <testcase name="создание OptionResultResponse - корректный процент" classname="com.example.UseCaseTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
