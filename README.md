@@ -8,21 +8,31 @@ Here are some useful links to get you started:
  * [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). [Request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up).
 
 
-## Features
-Here's a list of features included in this project:
+# Voting Server
 
-| Name | Description |
-|------|-------------|
+Серверная часть клиент-серверного мобильного приложения для проведения голосований.
 
-## Building & Running
-To build or run the project, use one of the following tasks:
+## Технологии
 
+- Kotlin
+- Ktor (фреймворк)
+- PostgreSQL (база данных)
+- Firebase Admin SDK (аутентификация)
 
-| Task | Description |
-|------|-------------|
+## Функциональность
 
-If the server starts successfully, you'll see the following output:
-```
-2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
-2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8081
-```
+- Регистрация и авторизация пользователей
+- Создание, редактирование, удаление голосований
+- Голосование (с защитой от повторного голосования)
+- Просмотр результатов
+- Поиск голосований
+
+## Запуск
+
+1. Установите PostgreSQL и создайте базу данных `voting_db`
+2. Настройте подключение в `DatabaseFactory.kt` (логин, пароль)
+3. Добавьте файл `serviceAccountKey.json` от Firebase
+4. Запустите сервер:
+
+```bash
+./gradlew run
