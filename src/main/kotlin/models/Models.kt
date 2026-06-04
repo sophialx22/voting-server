@@ -2,13 +2,10 @@ package com.example.models
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RegisterRequest(val email: String, val password: String)
-
-@Serializable
-data class LoginRequest(val email: String, val password: String)
-
-@Serializable
-data class AuthResponse(val success: Boolean, val message: String? = null, val token: String? = null)
+data class AuthResponse(
+    val success: Boolean,
+    val message: String? = null,
+    val token: String? = null)
 
 @Serializable
 data class PollResponse(
@@ -29,13 +26,20 @@ data class OptionResponse(
 )
 
 @Serializable
-data class CreatePollRequest(val title: String, val description: String, val options: List<String>)
+data class CreatePollRequest(
+    val title: String,
+    val description: String,
+    val options: List<String>)
 
 @Serializable
-data class VoteRequest(val pollId: Int, val optionId: Int)
+data class VoteRequest(
+    val pollId: Int,
+    val optionId: Int)
 
 @Serializable
-data class VoteResponse(val success: Boolean, val message: String? = null)
+data class VoteResponse(
+    val success: Boolean,
+    val message: String? = null)
 
 @Serializable
 data class PollResultResponse(

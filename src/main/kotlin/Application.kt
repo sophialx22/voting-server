@@ -1,5 +1,4 @@
 package com.example
-
 import com.example.auth.FirebaseAuth
 import com.example.database.DatabaseFactory
 import com.example.plugins.configurePlugins

@@ -1,5 +1,4 @@
 package com.example.routes
-
 import com.example.database.DatabaseFactory
 import com.example.models.*
 import io.ktor.http.*
@@ -24,7 +23,6 @@ fun Route.voteRoutes() {
 
             val request = call.receive<VoteRequest>()
 
-            // Check if option exists
             val checkOptionSql = "SELECT * FROM options WHERE id = ${request.optionId}"
             val optionRs = DatabaseFactory.executeQuery(checkOptionSql)
             if (!optionRs.next()) {
@@ -34,7 +32,6 @@ fun Route.voteRoutes() {
             }
             optionRs.close()
 
-            // Check if already voted
             val checkVoteSql = "SELECT * FROM votes WHERE poll_id = ${request.pollId} AND user_email = '$userEmail'"
             val voteRs = DatabaseFactory.executeQuery(checkVoteSql)
             if (voteRs.next()) {
@@ -44,11 +41,7 @@ fun Route.voteRoutes() {
             }
             voteRs.close()
 
-            // Insert vote
-            val insertSql = """
-                INSERT INTO votes (poll_id, option_id, user_email) 
-                VALUES (${request.pollId}, ${request.optionId}, '$userEmail')
-            """
+            val insertSql = """INSERT INTO votes (poll_id, option_id, user_email) VALUES (${request.pollId}, ${request.optionId}, '$userEmail')"""
             DatabaseFactory.executeUpdate(insertSql)
 
             call.respond(VoteResponse(true, "Голос учтён"))
@@ -66,7 +59,6 @@ fun Route.voteRoutes() {
                 return@get
             }
 
-            // Get poll title
             val pollSql = "SELECT title FROM polls WHERE id = $pollId"
             val pollRs = DatabaseFactory.executeQuery(pollSql)
             if (!pollRs.next()) {
@@ -77,7 +69,6 @@ fun Route.voteRoutes() {
             val title = pollRs.getString("title")
             pollRs.close()
 
-            // Get results
             val resultsSql = """
                 SELECT o.id, o.text, COUNT(v.id) as votes
                 FROM options o
@@ -103,7 +94,6 @@ fun Route.voteRoutes() {
             }
             rs.close()
 
-            // Calculate percentages
             val optionsWithPercentage = options.map { option ->
                 option.copy(percentage = if (totalVotes > 0) (option.votes.toDouble() / totalVotes * 100) else 0.0)
             }

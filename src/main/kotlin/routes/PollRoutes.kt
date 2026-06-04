@@ -1,5 +1,4 @@
 package com.example.routes
-
 import com.example.database.DatabaseFactory
 import com.example.models.*
 import io.ktor.http.*
@@ -195,21 +194,18 @@ fun Route.pollRoutes() {
                 return@post
             }
 
-            // Insert poll
             val insertPollSql = """
                 INSERT INTO polls (title, description, created_by) 
                 VALUES ('${request.title.replace("'", "''")}', '${request.description.replace("'", "''")}', '$userEmail')
             """
             DatabaseFactory.executeUpdate(insertPollSql)
 
-            // Get last inserted id
             val getIdSql = "SELECT MAX(id) as id FROM polls WHERE created_by = '$userEmail'"
             val rs = DatabaseFactory.executeQuery(getIdSql)
             rs.next()
             val pollId = rs.getInt("id")
             rs.close()
 
-            // Insert options
             request.options.forEach { optionText ->
                 val insertOptionSql = """
                     INSERT INTO options (poll_id, text) 
@@ -218,7 +214,6 @@ fun Route.pollRoutes() {
                 DatabaseFactory.executeUpdate(insertOptionSql)
             }
 
-            // Получаем созданное голосование с вариантами ответов
             val pollSql = """
                 SELECT p.*, 
                     o.id as option_id, o.text as option_text,
@@ -270,7 +265,6 @@ fun Route.pollRoutes() {
             call.respond(pollResponse)
         }
 
-        // ✅ НОВЫЙ ЭНДПОИНТ ДЛЯ ОБНОВЛЕНИЯ ГОЛОСОВАНИЯ
         put("/{id}") {
             if (!call.isAuthenticated()) {
                 call.respond(HttpStatusCode.Unauthorized, AuthResponse(false, "Не авторизован"))
@@ -301,7 +295,6 @@ fun Route.pollRoutes() {
                 return@put
             }
 
-            // Проверяем, что пользователь является владельцем
             val checkSql = "SELECT created_by FROM polls WHERE id = $id"
             val checkRs = DatabaseFactory.executeQuery(checkSql)
             if (!checkRs.next()) {
@@ -317,7 +310,6 @@ fun Route.pollRoutes() {
                 return@put
             }
 
-            // Обновляем голосование
             val updatePollSql = """
                 UPDATE polls SET title = '${request.title.replace("'", "''")}', 
                                  description = '${request.description.replace("'", "''")}'
@@ -325,10 +317,8 @@ fun Route.pollRoutes() {
             """
             DatabaseFactory.executeUpdate(updatePollSql)
 
-            // Удаляем старые варианты
             DatabaseFactory.executeUpdate("DELETE FROM options WHERE poll_id = $id")
 
-            // Вставляем новые варианты
             request.options.forEach { optionText ->
                 val insertOptionSql = """
                     INSERT INTO options (poll_id, text) 
@@ -337,7 +327,6 @@ fun Route.pollRoutes() {
                 DatabaseFactory.executeUpdate(insertOptionSql)
             }
 
-            // Возвращаем обновлённое голосование
             val pollSql = """
                 SELECT p.*, 
                     o.id as option_id, o.text as option_text,
@@ -407,7 +396,6 @@ fun Route.pollRoutes() {
                 return@delete
             }
 
-            // Check ownership
             val checkSql = "SELECT created_by FROM polls WHERE id = $id"
             val rs = DatabaseFactory.executeQuery(checkSql)
             if (!rs.next()) {
@@ -424,7 +412,6 @@ fun Route.pollRoutes() {
                 return@delete
             }
 
-            // Delete poll (cascade will delete options and votes)
             val deleteSql = "DELETE FROM polls WHERE id = $id"
             DatabaseFactory.executeUpdate(deleteSql)
 

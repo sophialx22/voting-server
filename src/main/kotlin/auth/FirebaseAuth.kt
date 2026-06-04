@@ -24,7 +24,7 @@ object FirebaseAuth {
         }
     }
 
-    suspend fun verifyIdToken(idToken: String): String? {
+    fun verifyIdToken(idToken: String): String? {
         return try {
             val decodedToken = FirebaseAuth.getInstance().verifyIdToken(idToken)
             val uid = decodedToken.uid
